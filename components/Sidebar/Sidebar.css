@@ -1,0 +1,154 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   Sidebar styles
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* ── Section ───────────────────────────────────────────────────────────────── */
+
+.sidebar__section {
+  border-bottom: 1px solid var(--jsor-border-subtle);
+  padding: var(--jsor-spacing-sm) 0;
+}
+
+.sidebar__section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px var(--jsor-spacing-md);
+}
+
+.sidebar__section-title {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--jsor-text-muted);
+}
+
+.sidebar__section-body {
+  padding: 4px 0;
+}
+
+/* ── Scrollable main area ──────────────────────────────────────────────────── */
+
+.sidebar__scroll {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* ── Footer (PIX + Sponsors) ───────────────────────────────────────────────── */
+
+.sidebar__footer {
+  flex-shrink: 0;
+  border-top: 1px solid var(--jsor-border-subtle);
+  padding: var(--jsor-spacing-sm) var(--jsor-spacing-md);
+}
+
+/* ── Field row (homologation / favorites) ──────────────────────────────────── */
+
+.sidebar__field-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px var(--jsor-spacing-md);
+  cursor: pointer;
+  transition: background 0.1s;
+  min-width: 0;
+}
+
+.sidebar__field-row:hover {
+  background: var(--jsor-bg-hover);
+}
+
+.sidebar__field-key {
+  font-size: 12px;
+  color: var(--jsor-text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+  min-width: 0;
+}
+
+.sidebar__field-value {
+  font-family: var(--jsor-font-mono);
+  font-size: 11px;
+  color: var(--jsor-text-code);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100px;
+  flex-shrink: 0;
+}
+
+/* ── Empty state ───────────────────────────────────────────────────────────── */
+
+.sidebar__empty {
+  padding: 6px var(--jsor-spacing-md);
+  font-size: 12px;
+  color: var(--jsor-text-muted);
+  font-style: italic;
+}
+
+/* ── Profile suggestion banner ─────────────────────────────────────────────── */
+
+.sidebar__profile-suggestion {
+  margin: var(--jsor-spacing-sm) var(--jsor-spacing-md);
+  background: var(--jsor-bg-surface);
+  border: 1px solid var(--jsor-accent);
+  border-radius: var(--jsor-radius-md);
+  padding: var(--jsor-spacing-sm);
+  font-size: 12px;
+}
+
+.sidebar__profile-suggestion-msg {
+  color: var(--jsor-text-secondary);
+  margin-bottom: 6px;
+  line-height: 1.4;
+}
+
+.sidebar__profile-suggestion-name {
+  color: var(--jsor-accent);
+  font-weight: 600;
+}
+
+.sidebar__profile-suggestion-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.sidebar__profile-btn {
+  flex: 1;
+  padding: 3px 0;
+  font-size: 12px;
+  font-family: inherit;
+  border-radius: var(--jsor-radius-sm);
+  cursor: pointer;
+  border: 1px solid var(--jsor-border);
+  background: none;
+  color: var(--jsor-text-secondary);
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.sidebar__profile-btn--yes {
+  background: var(--jsor-accent);
+  color: #fff;
+  border-color: var(--jsor-accent);
+}
+
+.sidebar__profile-btn--yes:hover {
+  background: var(--jsor-accent-hover);
+  border-color: var(--jsor-accent-hover);
+}
+
+.sidebar__profile-btn:not(.sidebar__profile-btn--yes):hover {
+  border-color: var(--jsor-text-muted);
+  color: var(--jsor-text-primary);
+}

@@ -1,0 +1,326 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   TreeView styles
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.tree {
+  flex: 1;
+  overflow: auto;
+  padding: var(--jsor-spacing-xs) 0;
+  font-size: 13px;
+}
+
+/* ── Row ───────────────────────────────────────────────────────────────────── */
+
+.tree-row {
+  display: flex;
+  align-items: center;
+  height: 32px;
+  padding-right: var(--jsor-spacing-md);
+  cursor: default;
+  position: relative;
+  border-left: 3px solid transparent;
+  transition: background 0.08s;
+  user-select: none;
+}
+
+.tree-row:hover {
+  background: var(--jsor-bg-hover);
+}
+
+.tree-row--selected {
+  background: var(--jsor-bg-selected);
+}
+
+.tree-row--modified {
+  border-left-color: var(--jsor-modified-border);
+  background: var(--jsor-bg-modified);
+}
+
+.tree-row--modified.tree-row--selected {
+  background: var(--jsor-bg-modified);
+}
+
+/* ── Indent + expand toggle ────────────────────────────────────────────────── */
+
+.tree-row__indent {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.tree-row__toggle {
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  color: var(--jsor-text-muted);
+  font-size: 9px;
+  cursor: pointer;
+  padding: 0;
+  border-radius: 3px;
+  flex-shrink: 0;
+  transition: color 0.1s;
+}
+
+.tree-row__toggle:hover {
+  color: var(--jsor-text-primary);
+  background: var(--jsor-bg-surface);
+}
+
+.tree-row__toggle--expanded {
+  transform: rotate(90deg);
+}
+
+.tree-row__spacer {
+  width: 18px;
+  flex-shrink: 0;
+}
+
+/* ── Key ───────────────────────────────────────────────────────────────────── */
+
+.tree-row__key {
+  color: var(--jsor-text-secondary);
+  flex-shrink: 0;
+  white-space: nowrap;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.tree-row__key--object {
+  color: var(--jsor-text-primary);
+  font-weight: 500;
+}
+
+/* Smart label for array items derived from a child field (e.g. "key" field) */
+.tree-row__key-label {
+  color: var(--jsor-text-primary);
+  font-weight: 500;
+}
+
+/* Numeric index shown as muted subscript next to the smart label */
+.tree-row__key-index {
+  font-size: 10px;
+  color: var(--jsor-text-muted);
+  font-weight: 400;
+  background: var(--jsor-bg-surface);
+  border: 1px solid var(--jsor-border);
+  border-radius: 4px;
+  padding: 0 4px;
+  line-height: 14px;
+}
+
+.tree-row__colon {
+  color: var(--jsor-text-muted);
+  margin: 0 5px 0 1px;
+  flex-shrink: 0;
+}
+
+/* ── Value ─────────────────────────────────────────────────────────────────── */
+
+.tree-row__value {
+  font-family: var(--jsor-font-mono);
+  font-size: 12px;
+  color: var(--jsor-text-code);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  flex: 1;
+  cursor: text;
+}
+
+.tree-row__value--null {
+  color: var(--jsor-text-muted);
+  font-style: italic;
+}
+
+.tree-row__value--boolean {
+  color: var(--jsor-type-amount);
+}
+
+.tree-row__value--number {
+  color: var(--jsor-type-amount);
+}
+
+.tree-row__value--object {
+  color: var(--jsor-text-muted);
+}
+
+/* ── Inline edit input ─────────────────────────────────────────────────────── */
+
+.tree-row__input {
+  font-family: var(--jsor-font-mono);
+  font-size: 12px;
+  background: var(--jsor-bg-input);
+  color: var(--jsor-text-primary);
+  border: 1px solid var(--jsor-accent);
+  border-radius: var(--jsor-radius-sm);
+  padding: 1px 6px;
+  outline: none;
+  min-width: 80px;
+  max-width: 320px;
+  width: auto;
+  flex: 1;
+}
+
+/* ── Action buttons (always visible on date/id fields) ─────────────────────── */
+
+.tree-row__actions {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+  margin-left: 4px;
+}
+
+.tree-row__action-btn {
+  padding: 1px 7px;
+  font-size: 10px;
+  font-family: inherit;
+  background: var(--jsor-bg-surface);
+  border: 1px solid var(--jsor-border);
+  border-radius: var(--jsor-radius-sm);
+  color: var(--jsor-text-secondary);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.1s, color 0.1s, background 0.1s;
+}
+
+.tree-row__action-btn:hover {
+  border-color: var(--jsor-accent);
+  color: var(--jsor-accent);
+  background: var(--jsor-bg-hover);
+}
+
+/* ── Hover-only actions ────────────────────────────────────────────────────── */
+
+.tree-row__hover-actions {
+  display: none;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+  margin-left: 4px;
+}
+
+.tree-row:hover .tree-row__hover-actions,
+.tree-row--selected .tree-row__hover-actions {
+  display: flex;
+}
+
+.tree-row__hover-btn {
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  border-radius: var(--jsor-radius-sm);
+  color: var(--jsor-text-muted);
+  cursor: pointer;
+  font-size: 12px;
+  padding: 0;
+  transition: color 0.1s, background 0.1s;
+}
+
+.tree-row__hover-btn:hover {
+  color: var(--jsor-text-primary);
+  background: var(--jsor-bg-surface);
+}
+
+.tree-row__hover-btn--active {
+  color: var(--jsor-accent);
+}
+
+/* ── Type badge ────────────────────────────────────────────────────────────── */
+
+.tree-row__badge {
+  font-size: 10px;
+  padding: 0 5px;
+  border-radius: 8px;
+  border: 1px solid;
+  flex-shrink: 0;
+  margin-left: 4px;
+  line-height: 16px;
+  opacity: 0;
+  transition: opacity 0.1s;
+}
+
+.tree-row:hover .tree-row__badge,
+.tree-row--selected .tree-row__badge {
+  opacity: 1;
+}
+
+/* Always show badge for homologation / favorite fields */
+.tree-row__badge--always {
+  opacity: 1 !important;
+}
+
+.tree-row__badge--date       { color: var(--jsor-type-date);       border-color: var(--jsor-type-date); }
+.tree-row__badge--identifier { color: var(--jsor-type-identifier); border-color: var(--jsor-type-identifier); }
+.tree-row__badge--document   { color: var(--jsor-type-document);   border-color: var(--jsor-type-document); }
+.tree-row__badge--account    { color: var(--jsor-type-account);    border-color: var(--jsor-type-account); }
+.tree-row__badge--amount     { color: var(--jsor-type-amount);     border-color: var(--jsor-type-amount); }
+
+/* ── Array / object summary ────────────────────────────────────────────────── */
+
+.tree-row__summary {
+  color: var(--jsor-text-muted);
+  font-size: 11px;
+  margin-left: 4px;
+  flex-shrink: 0;
+}
+
+/* ── Indent guide lines ────────────────────────────────────────────────────── */
+
+/*
+  Guide lines are rendered as a pseudo-element on the scroll container.
+  Each indent level adds a thin vertical line at 8px + (level * 16px) from
+  the left edge of the row. We achieve this with a CSS background repeating
+  linear-gradient trick on the tree container.
+*/
+.tree {
+  --guide-color: color-mix(in srgb, var(--jsor-border) 60%, transparent);
+  background-image: repeating-linear-gradient(
+    to right,
+    transparent 0px,
+    transparent 23px,
+    var(--guide-color) 23px,
+    var(--guide-color) 24px,
+    transparent 24px,
+    transparent 39px,
+    var(--guide-color) 39px,
+    var(--guide-color) 40px,
+    transparent 40px,
+    transparent 55px,
+    var(--guide-color) 55px,
+    var(--guide-color) 56px,
+    transparent 56px,
+    transparent 71px,
+    var(--guide-color) 71px,
+    var(--guide-color) 72px,
+    transparent 72px,
+    transparent 87px,
+    var(--guide-color) 87px,
+    var(--guide-color) 88px,
+    transparent 88px
+  );
+  background-attachment: local;
+}
+
+/* ── Empty state ───────────────────────────────────────────────────────────── */
+
+.tree__empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--jsor-text-muted);
+  font-size: 13px;
+  font-style: italic;
+}

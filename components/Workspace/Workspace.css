@@ -1,0 +1,114 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   Workspace layout — three-panel CSS grid
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.workspace {
+  display: grid;
+  grid-template-rows: var(--jsor-top-bar-height) 1fr;
+  grid-template-columns:
+    var(--jsor-sidebar-width)
+    1fr
+    var(--jsor-output-width);
+  grid-template-areas:
+    "topbar  topbar  topbar"
+    "sidebar center  output";
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--jsor-bg-app);
+}
+
+/* ── Top bar ───────────────────────────────────────────────────────────────── */
+
+.workspace__topbar {
+  grid-area: topbar;
+  display: flex;
+  align-items: center;
+  gap: var(--jsor-spacing-sm);
+  padding: 0 var(--jsor-spacing-md);
+  background: var(--jsor-bg-panel);
+  border-bottom: 1px solid var(--jsor-border);
+  min-width: 0;
+}
+
+.workspace__topbar-logo {
+  font-family: var(--jsor-font-mono);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--jsor-accent);
+  letter-spacing: -1px;
+  flex-shrink: 0;
+}
+
+.workspace__topbar-sep {
+  color: var(--jsor-border);
+  flex-shrink: 0;
+}
+
+.workspace__topbar-event {
+  flex: 1;
+  font-family: var(--jsor-font-mono);
+  font-size: 12px;
+  color: var(--jsor-text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.workspace__topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--jsor-spacing-xs);
+  flex-shrink: 0;
+}
+
+.workspace__topbar-btn {
+  background: none;
+  border: 1px solid var(--jsor-border);
+  color: var(--jsor-text-secondary);
+  font-size: 12px;
+  font-family: inherit;
+  padding: 3px 10px;
+  border-radius: var(--jsor-radius-sm);
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.workspace__topbar-btn:hover {
+  border-color: var(--jsor-accent);
+  color: var(--jsor-text-primary);
+}
+
+/* ── Sidebar ───────────────────────────────────────────────────────────────── */
+
+.workspace__sidebar {
+  grid-area: sidebar;
+  display: flex;
+  flex-direction: column;
+  background: var(--jsor-bg-panel);
+  border-right: 1px solid var(--jsor-border);
+  overflow: hidden;
+}
+
+/* ── Center ────────────────────────────────────────────────────────────────── */
+
+.workspace__center {
+  grid-area: center;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-width: 0;
+  background: var(--jsor-bg-app);
+}
+
+/* ── Output ────────────────────────────────────────────────────────────────── */
+
+.workspace__output {
+  grid-area: output;
+  display: flex;
+  flex-direction: column;
+  background: var(--jsor-bg-panel);
+  border-left: 1px solid var(--jsor-border);
+  overflow: hidden;
+  min-width: 0;
+}

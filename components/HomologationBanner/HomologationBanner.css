@@ -1,0 +1,124 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   HomologationBanner styles
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.hbanner {
+  flex-shrink: 0;
+  background: var(--jsor-bg-surface);
+  border-bottom: 1px solid var(--jsor-border);
+  overflow: hidden;
+  transition: max-height 0.2s ease;
+}
+
+.hbanner--expanded {
+  max-height: 200px;
+}
+
+.hbanner--collapsed {
+  max-height: var(--jsor-top-bar-height);
+}
+
+.hbanner__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--jsor-spacing-md);
+  height: var(--jsor-top-bar-height);
+  cursor: pointer;
+  user-select: none;
+}
+
+.hbanner__title {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--jsor-text-muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hbanner__count {
+  background: var(--jsor-bg-panel);
+  border: 1px solid var(--jsor-border);
+  border-radius: 10px;
+  padding: 0 6px;
+  font-size: 10px;
+  color: var(--jsor-text-secondary);
+}
+
+.hbanner__toggle {
+  background: none;
+  border: none;
+  color: var(--jsor-text-muted);
+  cursor: pointer;
+  font-size: 11px;
+  padding: 2px 4px;
+  border-radius: var(--jsor-radius-sm);
+  transition: color 0.15s;
+  font-family: inherit;
+}
+
+.hbanner__toggle:hover {
+  color: var(--jsor-text-primary);
+}
+
+.hbanner__body {
+  padding: 0 var(--jsor-spacing-md) var(--jsor-spacing-sm);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  overflow-y: auto;
+  max-height: 140px;
+}
+
+/* ── Individual field chip ─────────────────────────────────────────────────── */
+
+.hbanner__chip {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--jsor-bg-panel);
+  border: 1px solid var(--jsor-border);
+  border-radius: var(--jsor-radius-md);
+  padding: 3px 8px;
+  font-size: 12px;
+  min-width: 0;
+  max-width: 200px;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+
+.hbanner__chip:hover {
+  border-color: var(--jsor-accent);
+}
+
+.hbanner__chip--modified {
+  border-left: 3px solid var(--jsor-modified-border);
+}
+
+.hbanner__chip-key {
+  color: var(--jsor-text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex-shrink: 0;
+}
+
+.hbanner__chip-value {
+  font-family: var(--jsor-font-mono);
+  font-size: 11px;
+  color: var(--jsor-text-code);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.hbanner__empty {
+  font-size: 12px;
+  color: var(--jsor-text-muted);
+  font-style: italic;
+  padding: 0 0 var(--jsor-spacing-sm);
+}

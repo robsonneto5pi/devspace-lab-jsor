@@ -1,0 +1,169 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   ProfileManager styles
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.profile-mgr {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* ── Profile row ───────────────────────────────────────────────────────────── */
+
+.profile-mgr__row {
+  display: flex;
+  align-items: center;
+  padding: 5px var(--jsor-spacing-md);
+  gap: 6px;
+  min-width: 0;
+  transition: background 0.08s;
+}
+
+.profile-mgr__row:hover {
+  background: var(--jsor-bg-hover);
+}
+
+.profile-mgr__row--active {
+  background: var(--jsor-bg-selected);
+}
+
+.profile-mgr__name {
+  flex: 1;
+  font-size: 12px;
+  color: var(--jsor-text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.profile-mgr__name--active {
+  color: var(--jsor-accent);
+  font-weight: 600;
+}
+
+.profile-mgr__actions {
+  display: flex;
+  gap: 2px;
+  flex-shrink: 0;
+  opacity: 0;
+  transition: opacity 0.1s;
+}
+
+.profile-mgr__row:hover .profile-mgr__actions {
+  opacity: 1;
+}
+
+.profile-mgr__btn {
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  border-radius: var(--jsor-radius-sm);
+  color: var(--jsor-text-muted);
+  cursor: pointer;
+  font-size: 11px;
+  padding: 0;
+  transition: color 0.1s, background 0.1s;
+}
+
+.profile-mgr__btn:hover {
+  color: var(--jsor-text-primary);
+  background: var(--jsor-bg-surface);
+}
+
+.profile-mgr__btn--danger:hover {
+  color: var(--jsor-error);
+}
+
+/* ── Rename input ──────────────────────────────────────────────────────────── */
+
+.profile-mgr__rename-input {
+  flex: 1;
+  font-size: 12px;
+  font-family: inherit;
+  background: var(--jsor-bg-input);
+  color: var(--jsor-text-primary);
+  border: 1px solid var(--jsor-accent);
+  border-radius: var(--jsor-radius-sm);
+  padding: 1px 6px;
+  outline: none;
+  min-width: 0;
+}
+
+/* ── Create form ───────────────────────────────────────────────────────────── */
+
+.profile-mgr__create {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px var(--jsor-spacing-md);
+  border-top: 1px solid var(--jsor-border-subtle);
+}
+
+.profile-mgr__create-input {
+  flex: 1;
+  font-size: 12px;
+  font-family: inherit;
+  background: var(--jsor-bg-input);
+  color: var(--jsor-text-primary);
+  border: 1px solid var(--jsor-border);
+  border-radius: var(--jsor-radius-sm);
+  padding: 3px 6px;
+  outline: none;
+  min-width: 0;
+  transition: border-color 0.15s;
+}
+
+.profile-mgr__create-input:focus {
+  border-color: var(--jsor-accent);
+}
+
+.profile-mgr__create-btn {
+  padding: 3px 8px;
+  font-size: 11px;
+  font-family: inherit;
+  background: var(--jsor-accent);
+  color: #fff;
+  border: none;
+  border-radius: var(--jsor-radius-sm);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.15s;
+}
+
+.profile-mgr__create-btn:hover {
+  background: var(--jsor-accent-hover);
+}
+
+.profile-mgr__create-btn:disabled {
+  background: var(--jsor-text-muted);
+  cursor: not-allowed;
+}
+
+/* ── Save to profile button ────────────────────────────────────────────────── */
+
+.profile-mgr__save-btn {
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  border-radius: var(--jsor-radius-sm);
+  color: var(--jsor-success);
+  cursor: pointer;
+  font-size: 11px;
+  padding: 0;
+  transition: color 0.1s, background 0.1s;
+  flex-shrink: 0;
+}
+
+.profile-mgr__save-btn:hover {
+  background: var(--jsor-bg-surface);
+}

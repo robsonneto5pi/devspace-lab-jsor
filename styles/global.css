@@ -1,0 +1,173 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   JSOr — Global CSS
+   Dark theme variables + base resets
+   ───────────────────────────────────────────────────────────────────────────── */
+
+/* PatternFly base — brings in PF CSS custom properties */
+@import '@patternfly/react-core/dist/styles/base.css';
+
+/* ── Custom properties ────────────────────────────────────────────────────── */
+
+:root {
+  /* ── Brand colours ──────────────────────────────────────────────────────── */
+  --jsor-accent:          #3b82d4;   /* blue — primary actions */
+  --jsor-accent-hover:    #2563a8;
+  --jsor-secondary:       #7c5cd8;   /* purple — secondary badges */
+
+  /* ── Backgrounds ────────────────────────────────────────────────────────── */
+  --jsor-bg-app:          #0f1117;   /* outermost dark background */
+  --jsor-bg-panel:        #161b22;   /* panel / sidebar surface */
+  --jsor-bg-surface:      #1c2330;   /* card / elevated surface */
+  --jsor-bg-input:        #0d1117;   /* textarea / input background */
+  --jsor-bg-hover:        #21293a;   /* row hover */
+  --jsor-bg-selected:     #1d3557;   /* selected row */
+  --jsor-bg-modified:     #3a2700;   /* modified field row tint */
+
+  /* ── Borders ────────────────────────────────────────────────────────────── */
+  --jsor-border:          #30363d;
+  --jsor-border-subtle:   #21262d;
+
+  /* ── Text ───────────────────────────────────────────────────────────────── */
+  --jsor-text-primary:    #e6edf3;
+  --jsor-text-secondary:  #8b949e;
+  --jsor-text-muted:      #484f58;
+  --jsor-text-code:       #79c0ff;   /* monospace / code values */
+
+  /* ── Field type indicator colours ──────────────────────────────────────── */
+  --jsor-type-date:       #f0883e;   /* orange */
+  --jsor-type-identifier: #79c0ff;   /* blue */
+  --jsor-type-document:   #56d364;   /* green */
+  --jsor-type-account:    #d2a8ff;   /* purple */
+  --jsor-type-amount:     #ffa657;   /* amber */
+  --jsor-type-plain:      #8b949e;   /* grey */
+
+  /* ── Change indicator ───────────────────────────────────────────────────── */
+  --jsor-modified-border: #f0883e;   /* orange left border on modified rows */
+
+  /* ── Status / feedback ──────────────────────────────────────────────────── */
+  --jsor-error:           #f85149;
+  --jsor-success:         #56d364;
+  --jsor-warning:         #f0883e;
+
+  /* ── Layout ─────────────────────────────────────────────────────────────── */
+  --jsor-sidebar-width:   260px;
+  --jsor-output-width:    380px;
+  --jsor-top-bar-height:  48px;
+  --jsor-status-bar-height: 28px;
+  --jsor-path-bar-height: 36px;
+  --jsor-banner-height:   56px;     /* collapsed to top-bar */
+
+  /* ── Typography ─────────────────────────────────────────────────────────── */
+  --jsor-font-sans:  -apple-system, 'Segoe UI', system-ui, sans-serif;
+  --jsor-font-mono:  'Cascadia Code', 'Fira Code', 'Consolas', 'SF Mono', monospace;
+  --jsor-font-size:  14px;
+  --jsor-line-height: 1.6;
+
+  /* ── Radii & spacing ────────────────────────────────────────────────────── */
+  --jsor-radius-sm:  4px;
+  --jsor-radius-md:  6px;
+  --jsor-radius-lg:  10px;
+  --jsor-spacing-xs: 4px;
+  --jsor-spacing-sm: 8px;
+  --jsor-spacing-md: 16px;
+  --jsor-spacing-lg: 24px;
+  --jsor-spacing-xl: 40px;
+}
+
+/* ── Reset & base ─────────────────────────────────────────────────────────── */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;         /* app controls its own scroll regions */
+  background-color: var(--jsor-bg-app);
+  color: var(--jsor-text-primary);
+  font-family: var(--jsor-font-sans);
+  font-size: var(--jsor-font-size);
+  line-height: var(--jsor-line-height);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Scrollbar styling ────────────────────────────────────────────────────── */
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--jsor-bg-panel);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--jsor-border);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--jsor-text-muted);
+}
+
+/* ── Typography utilities ─────────────────────────────────────────────────── */
+
+.jsor-mono {
+  font-family: var(--jsor-font-mono);
+}
+
+.jsor-muted {
+  color: var(--jsor-text-secondary);
+}
+
+.jsor-error-text {
+  color: var(--jsor-error);
+  font-size: 13px;
+}
+
+/* ── Button resets (we layer our own styles on PatternFly) ────────────────── */
+
+button {
+  cursor: pointer;
+}
+
+/* ── Focus ring ───────────────────────────────────────────────────────────── */
+
+:focus-visible {
+  outline: 2px solid var(--jsor-accent);
+  outline-offset: 2px;
+}
+
+/* ── Responsive — minimum supported width 1280px ─────────────────────────── */
+
+@media (max-width: 1280px) {
+  :root {
+    --jsor-sidebar-width:  220px;
+    --jsor-output-width:   320px;
+  }
+}
+
+@media (max-width: 960px) {
+  :root {
+    --jsor-sidebar-width:  0px;
+    --jsor-output-width:   280px;
+  }
+
+  .workspace {
+    grid-template-columns: 0 1fr var(--jsor-output-width);
+  }
+
+  .workspace__sidebar {
+    display: none;
+  }
+}

@@ -1,0 +1,61 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   JsonPathBar styles
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.pathbar {
+  flex-shrink: 0;
+  height: var(--jsor-path-bar-height);
+  display: flex;
+  align-items: center;
+  gap: var(--jsor-spacing-xs);
+  padding: 0 var(--jsor-spacing-md);
+  background: var(--jsor-bg-surface);
+  border-bottom: 1px solid var(--jsor-border);
+  font-family: var(--jsor-font-mono);
+  font-size: 12px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: nowrap;
+}
+
+.pathbar--modified::after {
+  content: "(modified)";
+  color: var(--jsor-modified-border);
+  font-size: 11px;
+  margin-left: 6px;
+  flex-shrink: 0;
+}
+
+.pathbar__empty {
+  color: var(--jsor-text-muted);
+  font-style: italic;
+}
+
+.pathbar__segment {
+  color: var(--jsor-text-secondary);
+  cursor: pointer;
+  border-radius: var(--jsor-radius-sm);
+  padding: 1px 3px;
+  transition: color 0.1s, background 0.1s;
+}
+
+.pathbar__segment:hover {
+  color: var(--jsor-accent);
+  background: var(--jsor-bg-hover);
+}
+
+.pathbar__sep {
+  color: var(--jsor-text-muted);
+  user-select: none;
+}
+
+.pathbar__segment--last {
+  color: var(--jsor-text-primary);
+  font-weight: 600;
+  cursor: default;
+}
+
+.pathbar__segment--last:hover {
+  background: none;
+  color: var(--jsor-text-primary);
+}

@@ -1,0 +1,255 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   LandingScreen styles
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.landing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 100%;
+  padding: var(--jsor-spacing-xl) var(--jsor-spacing-md);
+  overflow-y: auto;
+  background-color: var(--jsor-bg-app);
+}
+
+/* ── Header ────────────────────────────────────────────────────────────────── */
+
+.landing__header {
+  text-align: center;
+  margin-bottom: var(--jsor-spacing-xl);
+}
+
+.landing__logo {
+  font-family: var(--jsor-font-mono);
+  font-size: 48px;
+  font-weight: 700;
+  color: var(--jsor-accent);
+  letter-spacing: -2px;
+  margin: 0 0 8px 0;
+  line-height: 1;
+}
+
+.landing__tagline {
+  color: var(--jsor-text-secondary);
+  font-size: 15px;
+  margin: 0;
+}
+
+/* ── Main card ─────────────────────────────────────────────────────────────── */
+
+.landing__card {
+  width: 100%;
+  max-width: 720px;
+  background: var(--jsor-bg-panel);
+  border: 1px solid var(--jsor-border);
+  border-radius: var(--jsor-radius-lg);
+  padding: var(--jsor-spacing-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--jsor-spacing-md);
+}
+
+/* ── Textarea label + group ────────────────────────────────────────────────── */
+
+.landing__field-label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--jsor-text-secondary);
+  margin-bottom: 6px;
+}
+
+.landing__textarea {
+  width: 100%;
+  min-height: 180px;
+  max-height: 420px;
+  resize: vertical;
+  background: var(--jsor-bg-input);
+  color: var(--jsor-text-primary);
+  font-family: var(--jsor-font-mono);
+  font-size: 13px;
+  line-height: 1.5;
+  border: 1px solid var(--jsor-border);
+  border-radius: var(--jsor-radius-md);
+  padding: var(--jsor-spacing-sm) var(--jsor-spacing-md);
+  outline: none;
+  transition: border-color 0.15s;
+  box-sizing: border-box;
+}
+
+.landing__textarea:focus {
+  border-color: var(--jsor-accent);
+}
+
+.landing__textarea--error {
+  border-color: var(--jsor-error) !important;
+}
+
+.landing__textarea--drag-over {
+  border-color: var(--jsor-accent);
+  background-color: var(--jsor-bg-selected);
+}
+
+/* ── Inline error ──────────────────────────────────────────────────────────── */
+
+.landing__error {
+  color: var(--jsor-error);
+  font-size: 13px;
+  margin-top: 4px;
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+/* ── Headers collapsible ───────────────────────────────────────────────────── */
+
+.landing__headers-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  color: var(--jsor-text-secondary);
+  font-size: 13px;
+  font-family: inherit;
+  padding: 0;
+  cursor: pointer;
+  transition: color 0.15s;
+}
+
+.landing__headers-toggle:hover {
+  color: var(--jsor-text-primary);
+}
+
+.landing__headers-toggle-icon {
+  font-size: 10px;
+  transition: transform 0.15s;
+}
+
+.landing__headers-toggle-icon--open {
+  transform: rotate(90deg);
+}
+
+.landing__headers-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* ── Drag-drop overlay hint ────────────────────────────────────────────────── */
+
+.landing__drag-hint {
+  text-align: center;
+  color: var(--jsor-text-muted);
+  font-size: 12px;
+}
+
+/* ── Analyze button ────────────────────────────────────────────────────────── */
+
+.landing__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--jsor-spacing-sm);
+  margin-top: 4px;
+}
+
+.landing__btn-analyze {
+  background: var(--jsor-accent);
+  color: #fff;
+  border: none;
+  border-radius: var(--jsor-radius-md);
+  padding: 9px 28px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.landing__btn-analyze:hover {
+  background: var(--jsor-accent-hover);
+}
+
+.landing__btn-analyze:disabled {
+  background: var(--jsor-text-muted);
+  cursor: not-allowed;
+}
+
+/* ── Recent events ─────────────────────────────────────────────────────────── */
+
+.landing__recent {
+  width: 100%;
+  max-width: 720px;
+  margin-top: var(--jsor-spacing-lg);
+}
+
+.landing__recent-title {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--jsor-text-muted);
+  margin: 0 0 10px 0;
+}
+
+.landing__recent-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.landing__recent-item {
+  display: flex;
+  align-items: center;
+  gap: var(--jsor-spacing-sm);
+  background: var(--jsor-bg-panel);
+  border: 1px solid var(--jsor-border-subtle);
+  border-radius: var(--jsor-radius-md);
+  padding: 8px 12px;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+  text-align: left;
+  width: 100%;
+  font-family: inherit;
+  color: inherit;
+}
+
+.landing__recent-item:hover {
+  border-color: var(--jsor-border);
+  background: var(--jsor-bg-hover);
+}
+
+.landing__recent-preview {
+  flex: 1;
+  font-family: var(--jsor-font-mono);
+  font-size: 12px;
+  color: var(--jsor-text-code);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.landing__recent-time {
+  font-size: 11px;
+  color: var(--jsor-text-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.landing__recent-clear {
+  background: none;
+  border: none;
+  color: var(--jsor-text-muted);
+  font-size: 11px;
+  cursor: pointer;
+  padding: 0;
+  font-family: inherit;
+  margin-top: 6px;
+  float: right;
+}
+
+.landing__recent-clear:hover {
+  color: var(--jsor-error);
+}

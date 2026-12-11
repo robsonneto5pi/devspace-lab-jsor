@@ -1,0 +1,39 @@
+schemaVersion: 2.2.0
+metadata:
+  name: devspace-lab-jsor
+  attributes:
+    controller.devfile.io/storage-type: per-workspace
+components:
+  - name: udi
+    container:
+      image: quay.io/devfile/universal-developer-image:ubi9-e420701
+      # Limite de 1280Mi (default do namespace) causou OOMKilled no lab: o IDE
+      # usa ~1 GiB e cada agente (claude, cline) soma 300 MB ou mais.
+      memoryRequest: 2Gi
+      memoryLimit: 6Gi
+      # Com limite de 1 core o container ficou throttled em 41% dos periodos
+      # (774 de 1900) no lab.
+      cpuRequest: 500m
+      cpuLimit: "2"
+      mountSources: true
+      sourceMapping: /projects
+      endpoints:
+        - name: vite
+          targetPort: 5173
+          exposure: public
+          protocol: https
+commands:
+  - id: install
+    exec:
+      component: udi
+      workingDir: ${PROJECT_SOURCE}
+      commandLine: npm ci
+      group:
+        kind: build
+  - id: dev
+    exec:
+      component: udi
+      workingDir: ${PROJECT_SOURCE}
+      commandLine: npm run dev
+      group:
+        kind: run

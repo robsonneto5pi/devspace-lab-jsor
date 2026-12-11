@@ -1,0 +1,232 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   OutputPanel styles
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.output-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* ── Tab bar ───────────────────────────────────────────────────────────────── */
+
+.output-panel__tabs {
+  display: flex;
+  flex-shrink: 0;
+  border-bottom: 1px solid var(--jsor-border);
+  background: var(--jsor-bg-panel);
+}
+
+.output-panel__tab {
+  padding: 0 var(--jsor-spacing-md);
+  height: var(--jsor-top-bar-height);
+  display: flex;
+  align-items: center;
+  font-size: 13px;
+  color: var(--jsor-text-secondary);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  background: none;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+  font-family: inherit;
+  transition: color 0.15s, border-color 0.15s;
+  gap: 6px;
+}
+
+.output-panel__tab:hover {
+  color: var(--jsor-text-primary);
+}
+
+.output-panel__tab--active {
+  color: var(--jsor-text-primary);
+  border-bottom-color: var(--jsor-accent);
+}
+
+.output-panel__tab-badge {
+  background: var(--jsor-modified-border);
+  color: #fff;
+  font-size: 10px;
+  padding: 0 5px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+/* ── Tab body ──────────────────────────────────────────────────────────────── */
+
+.output-panel__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ── Output tab ────────────────────────────────────────────────────────────── */
+
+.output-panel__toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--jsor-spacing-xs);
+  padding: var(--jsor-spacing-sm) var(--jsor-spacing-md);
+  border-bottom: 1px solid var(--jsor-border-subtle);
+  background: var(--jsor-bg-surface);
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+.output-panel__format-toggle {
+  display: flex;
+  background: var(--jsor-bg-panel);
+  border: 1px solid var(--jsor-border);
+  border-radius: var(--jsor-radius-sm);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.output-panel__format-btn {
+  padding: 3px 10px;
+  font-size: 11px;
+  font-family: inherit;
+  background: none;
+  border: none;
+  color: var(--jsor-text-secondary);
+  cursor: pointer;
+  transition: background 0.1s, color 0.1s;
+}
+
+.output-panel__format-btn--active {
+  background: var(--jsor-accent);
+  color: #fff;
+}
+
+.output-panel__copy-btn {
+  padding: 3px 10px;
+  font-size: 11px;
+  font-family: inherit;
+  background: none;
+  border: 1px solid var(--jsor-border);
+  border-radius: var(--jsor-radius-sm);
+  color: var(--jsor-text-secondary);
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.output-panel__copy-btn:hover {
+  border-color: var(--jsor-accent);
+  color: var(--jsor-text-primary);
+}
+
+.output-panel__monaco-wrap {
+  flex: 1;
+  overflow: hidden;
+  background: #1e1e1e; /* Monaco vs-dark background */
+}
+
+/* ── Changes tab ───────────────────────────────────────────────────────────── */
+
+.output-panel__changes-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: var(--jsor-spacing-sm) var(--jsor-spacing-md);
+  border-bottom: 1px solid var(--jsor-border-subtle);
+  background: var(--jsor-bg-surface);
+  flex-shrink: 0;
+}
+
+.output-panel__revert-all-btn {
+  padding: 3px 10px;
+  font-size: 11px;
+  font-family: inherit;
+  background: none;
+  border: 1px solid var(--jsor-error);
+  border-radius: var(--jsor-radius-sm);
+  color: var(--jsor-error);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.output-panel__revert-all-btn:hover {
+  background: var(--jsor-error);
+  color: #fff;
+}
+
+.output-panel__changes-list {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.output-panel__change-item {
+  padding: var(--jsor-spacing-sm) var(--jsor-spacing-md);
+  border-bottom: 1px solid var(--jsor-border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.output-panel__change-item:last-child {
+  border-bottom: none;
+}
+
+.output-panel__change-path {
+  font-family: var(--jsor-font-mono);
+  font-size: 11px;
+  color: var(--jsor-accent);
+}
+
+.output-panel__change-diff {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--jsor-font-mono);
+  font-size: 11px;
+  flex-wrap: wrap;
+}
+
+.output-panel__change-old {
+  color: var(--jsor-error);
+  text-decoration: line-through;
+  opacity: 0.8;
+}
+
+.output-panel__change-arrow {
+  color: var(--jsor-text-muted);
+}
+
+.output-panel__change-new {
+  color: var(--jsor-success);
+}
+
+.output-panel__change-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.output-panel__revert-btn {
+  padding: 2px 8px;
+  font-size: 11px;
+  font-family: inherit;
+  background: none;
+  border: 1px solid var(--jsor-border);
+  border-radius: var(--jsor-radius-sm);
+  color: var(--jsor-text-muted);
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.output-panel__revert-btn:hover {
+  border-color: var(--jsor-error);
+  color: var(--jsor-error);
+}
+
+.output-panel__empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--jsor-text-muted);
+  font-size: 13px;
+  font-style: italic;
+}

@@ -1,0 +1,47 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   StatusBar styles
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.statusbar {
+  flex-shrink: 0;
+  height: var(--jsor-status-bar-height);
+  display: flex;
+  align-items: center;
+  gap: var(--jsor-spacing-md);
+  padding: 0 var(--jsor-spacing-md);
+  background: var(--jsor-bg-panel);
+  border-top: 1px solid var(--jsor-border);
+  font-size: 11px;
+  color: var(--jsor-text-muted);
+  user-select: none;
+  overflow: hidden;
+}
+
+.statusbar__item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.statusbar__path {
+  flex: 1;
+  font-family: var(--jsor-font-mono);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.statusbar__changes {
+  color: var(--jsor-modified-border);
+  font-weight: 600;
+}
+
+.statusbar__dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--jsor-border);
+  flex-shrink: 0;
+}
